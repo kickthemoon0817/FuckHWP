@@ -2,17 +2,20 @@
 import PackageDescription
 
 let package = Package(
-    name: "ViewerApp",
+    name: "FuckHWP",
     platforms: [
         .macOS(.v13)
     ],
     products: [
-        .executable(name: "ViewerApp", targets: ["ViewerApp"])
+        .executable(name: "FuckHWP", targets: ["ViewerApp"])
     ],
     targets: [
         .executableTarget(
             name: "ViewerApp",
             dependencies: [],
+            swiftSettings: [
+                .unsafeFlags(["-parse-as-library"])
+            ],
             linkerSettings: [
                 .linkedFramework("WebKit")
             ]
