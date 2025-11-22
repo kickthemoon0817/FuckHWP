@@ -16,6 +16,7 @@ Ultra-light macOS viewer for HWPX (XML-in-zip) with basic text rendering; HWP (b
   - Handles open panel, drag/drop, light/dark mode, error banner, and fallback rendering.
 - **Bridge**:
   - Call converter via `Process`; read stdout JSON. Bundle Rust binary inside the app.
+  - Subprocess isolates crashes/hangs; on iOS a static lib would replace the subprocess approach.
   - Disable remote loads in `WKWebView`; serve content from `about:blank`/data URL only.
 
 ## Parsing Strategy (HWPX)
@@ -25,7 +26,7 @@ Ultra-light macOS viewer for HWPX (XML-in-zip) with basic text rendering; HWP (b
 - Inline styles: map bold/italic/underline when `charPr` flags are set; otherwise plain text.
 - Ignore complex objects initially (tables, shapes, equations). Optionally render inline images referenced in `BinData` if easily addressable.
 - Sanitization: strip scripts/unknown tags; escape text; whitelist minimal CSS.
-- Fallbacks: if parsing errors, use `Preview/PrvImage.png` or `Preview/PrvText.txt`.
+- Fallbacks: if parsing errors, use `Preview/PrvImage.png` or `Preview/PrvText.txt` (typically first-page only).
 
 ## Minimal HTML Template
 - Container max-width ~760px; font `-apple-system`, 16px, 1.6 line height.
@@ -44,6 +45,7 @@ Ultra-light macOS viewer for HWPX (XML-in-zip) with basic text rendering; HWP (b
 ## Security
 - Ignore `Scripts/*.js` inside HWPX.
 - Sanitize HTML before injecting; disable remote loads; no network fetches.
+- Disable JavaScript in `WKWebView`; treat document as untrusted input.
 
 ## Packaging
 - Ship macOS app bundle with embedded Rust converter binary (tiny footprint).
