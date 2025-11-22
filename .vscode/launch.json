@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:fuck-hwp}/src/viewer",
+            "name": "Debug FuckHWP (src/viewer)",
+            "target": "FuckHWP",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug FuckHWP (src/viewer)"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:fuck-hwp}/src/viewer",
+            "name": "Release FuckHWP (src/viewer)",
+            "target": "FuckHWP",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release FuckHWP (src/viewer)"
+        }
+    ]
+}
